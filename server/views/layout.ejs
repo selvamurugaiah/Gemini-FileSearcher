@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %> - Gemini File Search</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            primary: {
+              DEFAULT: '#1d4ed8',
+              foreground: '#ffffff',
+            },
+            muted: {
+              DEFAULT: '#f3f4f6',
+              foreground: '#6b7280',
+            },
+            border: '#e5e7eb',
+            background: '#ffffff',
+            foreground: '#111827',
+            card: {
+              DEFAULT: '#f9fafb',
+              border: '#e5e7eb',
+            },
+            destructive: {
+              DEFAULT: '#dc2626',
+              foreground: '#ffffff',
+            },
+            success: {
+              DEFAULT: '#16a34a',
+              foreground: '#ffffff',
+            },
+          },
+        },
+      },
+    }
+  </script>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    .font-mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+  </style>
+</head>
+<body class="bg-background text-foreground min-h-screen">
+  <header class="h-16 border-b border-border sticky top-0 bg-background z-50">
+    <div class="max-w-4xl mx-auto px-8 h-full flex items-center justify-between gap-8">
+      <a href="/" class="text-xl font-semibold text-foreground" data-testid="link-home">
+        Gemini File Search
+      </a>
+      <nav class="flex items-center gap-8">
+        <a href="/upload" class="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors" data-testid="link-upload">
+          Upload
+        </a>
+        <a href="/search" class="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors" data-testid="link-search">
+          Search
+        </a>
+        <a href="/files" class="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors" data-testid="link-files">
+          Files
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-8 py-8">
+    <%- body %>
+  </main>
+
+  <footer class="border-t border-border mt-auto">
+    <div class="max-w-4xl mx-auto px-8 py-6">
+      <p class="text-sm text-muted-foreground text-center">
+        Powered by Google Gemini AI
+      </p>
+    </div>
+  </footer>
+</body>
+</html>

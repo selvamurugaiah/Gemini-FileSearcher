@@ -1,0 +1,85 @@
+<div class="space-y-12 py-8">
+  <div class="text-center space-y-4">
+    <h1 class="text-4xl font-semibold text-foreground" data-testid="text-page-title">
+      Gemini File Search
+    </h1>
+    <p class="text-lg text-muted-foreground max-w-2xl mx-auto">
+      Upload documents and search through their content using the power of Google Gemini AI.
+      Get instant answers from your files with natural language queries.
+    </p>
+  </div>
+
+  <div class="grid md:grid-cols-2 gap-6 max-w-3xl mx-auto">
+    <a 
+      href="/upload" 
+      class="group p-8 border border-border rounded-lg hover:border-primary hover:bg-primary/5 transition-all space-y-4"
+      data-testid="card-upload"
+    >
+      <div class="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
+        <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path>
+        </svg>
+      </div>
+      <div class="space-y-2">
+        <h2 class="text-xl font-medium text-foreground">Upload Files</h2>
+        <p class="text-sm text-muted-foreground">
+          Upload PDF, TXT, DOC, and other text documents to make them searchable.
+        </p>
+      </div>
+    </a>
+
+    <a 
+      href="/search" 
+      class="group p-8 border border-border rounded-lg hover:border-primary hover:bg-primary/5 transition-all space-y-4"
+      data-testid="card-search"
+    >
+      <div class="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
+        <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+        </svg>
+      </div>
+      <div class="space-y-2">
+        <h2 class="text-xl font-medium text-foreground">Search Content</h2>
+        <p class="text-sm text-muted-foreground">
+          Ask questions about your documents and get AI-powered answers instantly.
+        </p>
+      </div>
+    </a>
+  </div>
+
+  <div class="text-center">
+    <a 
+      href="/files" 
+      class="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
+      data-testid="link-manage-files"
+    >
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+      </svg>
+      Manage uploaded files
+    </a>
+  </div>
+
+  <div class="border-t border-border pt-12">
+    <div class="text-center space-y-4">
+      <h2 class="text-xl font-medium text-foreground">How It Works</h2>
+      <div class="grid md:grid-cols-3 gap-8 max-w-3xl mx-auto text-left">
+        <div class="space-y-2">
+          <div class="w-8 h-8 rounded-full bg-muted flex items-center justify-center text-sm font-medium text-foreground">1</div>
+          <h3 class="font-medium text-foreground">Upload</h3>
+          <p class="text-sm text-muted-foreground">Upload your documents to the Gemini Files API for processing.</p>
+        </div>
+        <div class="space-y-2">
+          <div class="w-8 h-8 rounded-full bg-muted flex items-center justify-center text-sm font-medium text-foreground">2</div>
+          <h3 class="font-medium text-foreground">Process</h3>
+          <p class="text-sm text-muted-foreground">Gemini AI analyzes and indexes your documents automatically.</p>
+        </div>
+        <div class="space-y-2">
+          <div class="w-8 h-8 rounded-full bg-muted flex items-center justify-center text-sm font-medium text-foreground">3</div>
+          <h3 class="font-medium text-foreground">Search</h3>
+          <p class="text-sm text-muted-foreground">Ask natural language questions and get accurate answers.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

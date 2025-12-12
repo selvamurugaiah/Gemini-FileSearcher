@@ -1,0 +1,84 @@
+<div class="space-y-8">
+  <div class="space-y-2">
+    <a href="/search" class="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors" data-testid="link-back-search">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+      </svg>
+      Back to Search
+    </a>
+    <h1 class="text-3xl font-semibold text-foreground" data-testid="text-page-title">Search Results</h1>
+  </div>
+
+  <div class="p-4 bg-muted rounded-lg">
+    <div class="flex items-start gap-3">
+      <svg class="w-5 h-5 text-muted-foreground mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+      </svg>
+      <div class="space-y-1">
+        <p class="text-sm font-medium text-foreground">Query</p>
+        <p class="text-sm text-muted-foreground font-mono" data-testid="text-query"><%= query %></p>
+      </div>
+    </div>
+  </div>
+
+  <% if (typeof error !== 'undefined' && error) { %>
+    <div class="p-6 rounded-lg bg-red-50 border border-red-200" data-testid="status-error">
+      <div class="flex items-start gap-4">
+        <svg class="w-6 h-6 text-red-500 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+        </svg>
+        <div class="space-y-1">
+          <p class="font-medium text-red-800">Error</p>
+          <p class="text-sm text-red-700"><%= error %></p>
+        </div>
+      </div>
+    </div>
+  <% } else if (typeof result !== 'undefined' && result) { %>
+    <div class="space-y-4">
+      <h2 class="text-xl font-medium text-foreground">Response</h2>
+      <div class="p-6 border border-border rounded-lg bg-card space-y-4" data-testid="card-result">
+        <div class="prose prose-sm max-w-none">
+          <div class="text-foreground whitespace-pre-wrap" data-testid="text-result"><%= result %></div>
+        </div>
+      </div>
+    </div>
+
+    <% if (typeof sources !== 'undefined' && sources && sources.length > 0) { %>
+      <div class="space-y-4">
+        <h2 class="text-xl font-medium text-foreground">Sources</h2>
+        <div class="space-y-3">
+          <% sources.forEach(function(source, index) { %>
+            <div class="p-4 border border-border rounded-lg hover:bg-muted/50 transition-colors" data-testid="card-source-<%= index %>">
+              <div class="flex items-center gap-3">
+                <svg class="w-5 h-5 text-muted-foreground" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                </svg>
+                <span class="text-sm font-mono text-foreground"><%= source %></span>
+              </div>
+            </div>
+          <% }); %>
+        </div>
+      </div>
+    <% } %>
+  <% } else { %>
+    <div class="text-center py-12 space-y-4">
+      <svg class="w-16 h-16 mx-auto text-muted-foreground" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+      </svg>
+      <div class="space-y-2">
+        <p class="text-lg font-medium text-foreground">No results found</p>
+        <p class="text-sm text-muted-foreground">Try adjusting your search query or uploading more documents.</p>
+      </div>
+    </div>
+  <% } %>
+
+  <div class="pt-4">
+    <a 
+      href="/search" 
+      class="inline-flex px-6 py-3 border border-border text-foreground font-medium rounded-lg hover:bg-muted transition-colors"
+      data-testid="button-new-search"
+    >
+      New Search
+    </a>
+  </div>
+</div>

@@ -2,9 +2,18 @@ import express, { type Request, Response, NextFunction } from "express";
 import { registerRoutes } from "./routes";
 import { serveStatic } from "./static";
 import { createServer } from "http";
+import path from "path";
+import expressLayouts from "express-ejs-layouts";
+import fileRoutes from "./routes/fileRoutes";
 
 const app = express();
 const httpServer = createServer(app);
+
+// Configure EJS as view engine with layouts
+app.set("view engine", "ejs");
+app.set("views", path.join(import.meta.dirname, "views"));
+app.use(expressLayouts);
+app.set("layout", "layout");
 
 declare module "http" {
   interface IncomingMessage {
@@ -60,25 +69,25 @@ app.use((req, res, next) => {
 });
 
 (async () => {
+  // Register EJS file routes first (for /, /upload, /search, /files, etc.)
+  app.use("/", fileRoutes);
+
   await registerRoutes(httpServer, app);
 
-  app.use((err: any, _req: Request, res: Response, _next: NextFunction) => {
+  app.use((err: any, req: Request, res: Response, _next: NextFunction) => {
     const status = err.status || err.statusCode || 500;
     const message = err.message || "Internal Server Error";
 
-    res.status(status).json({ message });
-    throw err;
+    // For EJS routes, render an error page
+    if (req.accepts("html")) {
+      res.status(status).render("layout", {
+        title: "Error",
+        body: `<div class="text-center py-12"><h1 class="text-2xl font-semibold text-red-600">Error ${status}</h1><p class="text-muted-foreground">${message}</p></div>`,
+      });
+    } else {
+      res.status(status).json({ message });
+    }
   });
-
-  // importantly only setup vite in development and after
-  // setting up all the other routes so the catch-all route
-  // doesn't interfere with the other routes
-  if (process.env.NODE_ENV === "production") {
-    serveStatic(app);
-  } else {
-    const { setupVite } = await import("./vite");
-    await setupVite(httpServer, app);
-  }
 
   // ALWAYS serve the app on the port specified in the environment variable PORT
   // Other ports are firewalled. Default to 5000 if not specified.
